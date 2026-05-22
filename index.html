@@ -1,0 +1,1563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IRONCLAD CONSTRUCTION</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;900&family=Barlow:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #0a0a0a;
+    --steel: #1c1c1e;
+    --iron: #2a2a2d;
+    --yellow: #f5c400;
+    --amber: #e8a000;
+    --white: #f0ede8;
+    --gray: #888880;
+    --light: #c8c4bc;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'Barlow', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* NOISE TEXTURE OVERLAY */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.6;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 48px;
+    background: rgba(10,10,10,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(245,196,0,0.15);
+  }
+
+  .nav-logo {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 22px;
+    letter-spacing: 0.15em;
+    color: var(--yellow);
+    text-transform: uppercase;
+  }
+
+  .nav-logo span { color: var(--white); }
+
+  .nav-links {
+    display: flex;
+    gap: 40px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 600;
+    font-size: 13px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--light);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--yellow); }
+
+  .nav-cta {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    background: var(--yellow);
+    color: var(--black);
+    border: none;
+    padding: 10px 24px;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+  }
+
+  .nav-cta:hover { background: var(--amber); transform: translateY(-1px); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 140px 48px 80px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-tag {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--yellow);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .hero-tag::before {
+    content: '';
+    display: block;
+    width: 32px;
+    height: 2px;
+    background: var(--yellow);
+  }
+
+  .hero h1 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: clamp(64px, 8vw, 112px);
+    line-height: 0.92;
+    text-transform: uppercase;
+    letter-spacing: -0.01em;
+    margin-bottom: 32px;
+  }
+
+  .hero h1 em {
+    font-style: normal;
+    color: var(--yellow);
+    display: block;
+  }
+
+  .hero-desc {
+    font-size: 16px;
+    line-height: 1.7;
+    color: var(--light);
+    max-width: 380px;
+    margin-bottom: 48px;
+  }
+
+  .hero-buttons {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+  }
+
+  .btn-primary {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    background: var(--yellow);
+    color: var(--black);
+    border: none;
+    padding: 16px 36px;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-decoration: none;
+    display: inline-block;
+  }
+
+  .btn-primary:hover { background: var(--amber); transform: translateY(-2px); }
+
+  .btn-secondary {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 600;
+    font-size: 14px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    background: transparent;
+    color: var(--white);
+    border: 1px solid rgba(240,237,232,0.3);
+    padding: 16px 36px;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-decoration: none;
+    display: inline-block;
+  }
+
+  .btn-secondary:hover { border-color: var(--yellow); color: var(--yellow); }
+
+  .hero-right {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-image-bg {
+    position: absolute;
+    inset: 0;
+    background: 
+      linear-gradient(135deg, #1a1a1a 0%, #0d0d0d 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Geometric construction illustration */
+  .hero-graphic {
+    width: 100%;
+    height: 100%;
+    position: relative;
+  }
+
+  .hero-graphic svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  .hero-stat-bar {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    border-top: 1px solid rgba(245,196,0,0.2);
+    z-index: 10;
+  }
+
+  .hero-stat {
+    padding: 28px 48px;
+    border-right: 1px solid rgba(245,196,0,0.1);
+    background: rgba(10,10,10,0.9);
+  }
+
+  .hero-stat:last-child { border-right: none; }
+
+  .stat-number {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 42px;
+    color: var(--yellow);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+
+  .stat-label {
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gray);
+  }
+
+  /* DIAGONAL DIVIDER */
+  .diagonal-divider {
+    position: absolute;
+    top: 0; bottom: 0;
+    left: 50%;
+    width: 80px;
+    background: var(--black);
+    transform: skewX(-3deg);
+    z-index: 5;
+  }
+
+  /* SERVICES */
+  .services {
+    padding: 120px 48px;
+    position: relative;
+  }
+
+  .section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 64px;
+  }
+
+  .section-tag {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--yellow);
+    margin-bottom: 12px;
+  }
+
+  .section-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: clamp(40px, 5vw, 64px);
+    text-transform: uppercase;
+    line-height: 0.95;
+    letter-spacing: -0.01em;
+  }
+
+  .section-desc {
+    max-width: 300px;
+    font-size: 15px;
+    line-height: 1.7;
+    color: var(--gray);
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: rgba(245,196,0,0.08);
+  }
+
+  .service-card {
+    background: var(--steel);
+    padding: 40px 32px;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.3s;
+    cursor: default;
+  }
+
+  .service-card::before {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0;
+    width: 0; height: 3px;
+    background: var(--yellow);
+    transition: width 0.4s ease;
+  }
+
+  .service-card:hover::before { width: 100%; }
+  .service-card:hover { background: var(--iron); }
+
+  .service-number {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 56px;
+    color: rgba(245,196,0,0.12);
+    line-height: 1;
+    margin-bottom: 24px;
+    transition: color 0.3s;
+  }
+
+  .service-card:hover .service-number { color: rgba(245,196,0,0.25); }
+
+  .service-icon {
+    width: 40px;
+    height: 40px;
+    margin-bottom: 20px;
+    color: var(--yellow);
+  }
+
+  .service-name {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 22px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 12px;
+  }
+
+  .service-text {
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--gray);
+  }
+
+  /* PROJECTS */
+  .projects {
+    padding: 0 48px 120px;
+  }
+
+  .projects-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    grid-template-rows: 320px 280px;
+    gap: 4px;
+  }
+
+  .project-item {
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+  }
+
+  .project-item:first-child {
+    grid-row: 1 / 3;
+  }
+
+  .project-bg {
+    position: absolute;
+    inset: 0;
+    transition: transform 0.6s ease;
+  }
+
+  .project-item:hover .project-bg { transform: scale(1.05); }
+
+  /* Geometric project illustrations */
+  .proj-1 { background: linear-gradient(135deg, #1e2a3a 0%, #0f1820 100%); }
+  .proj-2 { background: linear-gradient(135deg, #2a1e1e 0%, #1a0f0f 100%); }
+  .proj-3 { background: linear-gradient(135deg, #1e2a1e 0%, #0f180f 100%); }
+  .proj-4 { background: linear-gradient(135deg, #2a2a1e 0%, #18180f 100%); }
+  .proj-5 { background: linear-gradient(135deg, #2a1e2a 0%, #180f18 100%); }
+
+  .project-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0) 60%);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 28px;
+    opacity: 0;
+    transition: opacity 0.4s;
+  }
+
+  .project-item:hover .project-overlay { opacity: 1; }
+
+  .project-info {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    padding: 28px;
+  }
+
+  .project-cat {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--yellow);
+    margin-bottom: 6px;
+  }
+
+  .project-name {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 22px;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+
+  /* WHY US */
+  .why-us {
+    background: var(--steel);
+    padding: 120px 48px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .why-us::before {
+    content: 'BUILT\ATOUGH';
+    position: absolute;
+    right: -40px;
+    top: 50%;
+    transform: translateY(-50%) rotate(90deg);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 140px;
+    color: rgba(245,196,0,0.03);
+    white-space: nowrap;
+    pointer-events: none;
+  }
+
+  .why-features {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .feature-item {
+    display: flex;
+    gap: 24px;
+    padding: 32px 0;
+    border-bottom: 1px solid rgba(240,237,232,0.06);
+    align-items: flex-start;
+    transition: padding-left 0.3s;
+  }
+
+  .feature-item:first-child { border-top: 1px solid rgba(240,237,232,0.06); }
+  .feature-item:hover { padding-left: 8px; }
+
+  .feature-num {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 13px;
+    letter-spacing: 0.1em;
+    color: var(--yellow);
+    min-width: 32px;
+    padding-top: 3px;
+  }
+
+  .feature-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 20px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 8px;
+  }
+
+  .feature-text {
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--gray);
+  }
+
+  .why-visual {
+    position: relative;
+  }
+
+  .why-image-container {
+    aspect-ratio: 4/5;
+    background: linear-gradient(135deg, #1a1a1a, #0d0d0d);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .why-badge {
+    position: absolute;
+    bottom: -20px;
+    right: -20px;
+    width: 140px;
+    height: 140px;
+    background: var(--yellow);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 2;
+  }
+
+  .why-badge-num {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 48px;
+    color: var(--black);
+    line-height: 1;
+  }
+
+  .why-badge-text {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 600;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--black);
+    text-align: center;
+  }
+
+  /* PROCESS */
+  .process {
+    padding: 120px 48px;
+  }
+
+  .process-steps {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 0;
+    margin-top: 64px;
+    position: relative;
+  }
+
+  .process-steps::before {
+    content: '';
+    position: absolute;
+    top: 28px;
+    left: 10%;
+    right: 10%;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--yellow), transparent);
+  }
+
+  .process-step {
+    text-align: center;
+    padding: 0 16px;
+  }
+
+  .step-dot {
+    width: 56px;
+    height: 56px;
+    border: 2px solid var(--yellow);
+    background: var(--black);
+    border-radius: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 24px;
+    position: relative;
+    z-index: 2;
+    transition: background 0.3s;
+    transform: rotate(45deg);
+  }
+
+  .step-dot:hover { background: var(--yellow); }
+  .step-dot:hover .step-num { color: var(--black); }
+
+  .step-num {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 18px;
+    color: var(--yellow);
+    transform: rotate(-45deg);
+    transition: color 0.3s;
+  }
+
+  .step-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 16px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 10px;
+  }
+
+  .step-text {
+    font-size: 13px;
+    line-height: 1.65;
+    color: var(--gray);
+  }
+
+  /* TESTIMONIAL */
+  .testimonial {
+    background: var(--yellow);
+    padding: 80px 48px;
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 80px;
+    align-items: center;
+  }
+
+  .testimonial-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 56px;
+    color: var(--black);
+    text-transform: uppercase;
+    line-height: 0.95;
+  }
+
+  .testimonial-content blockquote {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 600;
+    font-size: 28px;
+    color: var(--black);
+    line-height: 1.3;
+    margin-bottom: 32px;
+  }
+
+  .testimonial-author {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .author-avatar {
+    width: 52px;
+    height: 52px;
+    background: rgba(0,0,0,0.15);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 20px;
+    color: var(--black);
+  }
+
+  .author-name {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 16px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--black);
+  }
+
+  .author-role {
+    font-size: 13px;
+    color: rgba(0,0,0,0.5);
+  }
+
+  /* CTA SECTION */
+  .cta-section {
+    padding: 120px 48px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+    background: var(--steel);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cta-section::after {
+    content: '';
+    position: absolute;
+    top: -100px;
+    right: -100px;
+    width: 400px;
+    height: 400px;
+    border: 60px solid rgba(245,196,0,0.04);
+    transform: rotate(15deg);
+    pointer-events: none;
+  }
+
+  .cta-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: clamp(48px, 6vw, 80px);
+    text-transform: uppercase;
+    line-height: 0.95;
+  }
+
+  .cta-title em {
+    font-style: normal;
+    color: var(--yellow);
+    display: block;
+  }
+
+  .contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .form-input {
+    background: rgba(240,237,232,0.05);
+    border: 1px solid rgba(240,237,232,0.1);
+    color: var(--white);
+    font-family: 'Barlow', sans-serif;
+    font-size: 14px;
+    padding: 14px 18px;
+    width: 100%;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .form-input:focus { border-color: var(--yellow); }
+  .form-input::placeholder { color: var(--gray); }
+
+  textarea.form-input { resize: none; height: 120px; }
+
+  select.form-input option { background: var(--steel); }
+
+  .form-submit {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    background: var(--yellow);
+    color: var(--black);
+    border: none;
+    padding: 18px;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+    width: 100%;
+  }
+
+  .form-submit:hover { background: var(--amber); transform: translateY(-2px); }
+
+  /* FOOTER */
+  footer {
+    background: var(--black);
+    border-top: 1px solid rgba(245,196,0,0.15);
+    padding: 60px 48px 32px;
+  }
+
+  .footer-top {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 48px;
+    padding-bottom: 48px;
+    border-bottom: 1px solid rgba(240,237,232,0.06);
+  }
+
+  .footer-logo {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 28px;
+    letter-spacing: 0.1em;
+    color: var(--yellow);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+
+  .footer-logo span { color: var(--white); }
+
+  .footer-about {
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--gray);
+    max-width: 280px;
+  }
+
+  .footer-heading {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--yellow);
+    margin-bottom: 20px;
+  }
+
+  .footer-links {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .footer-links a {
+    font-size: 14px;
+    color: var(--gray);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .footer-links a:hover { color: var(--white); }
+
+  .footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 28px;
+    font-size: 12px;
+    color: rgba(136,136,128,0.5);
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-tag { animation: fadeUp 0.6s ease 0.2s both; }
+  .hero h1 { animation: fadeUp 0.7s ease 0.35s both; }
+  .hero-desc { animation: fadeUp 0.7s ease 0.5s both; }
+  .hero-buttons { animation: fadeUp 0.7s ease 0.65s both; }
+
+  /* SVG BUILDING ILLUSTRATION */
+  .building-svg {
+    width: 100%;
+    height: 100%;
+    min-height: 500px;
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">IRON<span>CLAD</span></div>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#about">About</a></li>
+  </ul>
+  <button class="nav-cta">Get a Quote</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-tag">Est. 1994 · Licensed & Bonded</div>
+    <h1>We Build<br><em>Your Vision</em><br>In Steel</h1>
+    <p class="hero-desc">From ground-breaking to grand opening, Ironclad delivers commercial and residential construction with unmatched precision, strength, and integrity.</p>
+    <div class="hero-buttons">
+      <a href="#contact" class="btn-primary">Start Your Project</a>
+      <a href="#projects" class="btn-secondary">View Portfolio</a>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="hero-image-bg">
+      <svg class="building-svg" viewBox="0 0 600 700" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="bldg1" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" style="stop-color:#2a3a4a"/>
+            <stop offset="100%" style="stop-color:#1a2030"/>
+          </linearGradient>
+          <linearGradient id="bldg2" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" style="stop-color:#1e2a38"/>
+            <stop offset="100%" style="stop-color:#121820"/>
+          </linearGradient>
+          <linearGradient id="crane" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" style="stop-color:#f5c400"/>
+            <stop offset="100%" style="stop-color:#e8a000"/>
+          </linearGradient>
+        </defs>
+
+        <!-- Sky gradient bg -->
+        <rect width="600" height="700" fill="#0a0d12"/>
+
+        <!-- Stars / grid dots -->
+        <g fill="rgba(245,196,0,0.3)">
+          <circle cx="80" cy="60" r="1"/>
+          <circle cx="200" cy="40" r="1.5"/>
+          <circle cx="350" cy="80" r="1"/>
+          <circle cx="500" cy="30" r="1.5"/>
+          <circle cx="540" cy="100" r="1"/>
+          <circle cx="30" cy="150" r="1"/>
+        </g>
+
+        <!-- Background building -->
+        <rect x="380" y="180" width="160" height="520" fill="url(#bldg2)" opacity="0.6"/>
+        <!-- Windows bg building -->
+        <g fill="rgba(245,196,0,0.15)" opacity="0.8">
+          <rect x="395" y="200" width="20" height="14" rx="1"/>
+          <rect x="422" y="200" width="20" height="14" rx="1"/>
+          <rect x="449" y="200" width="20" height="14" rx="1"/>
+          <rect x="476" y="200" width="20" height="14" rx="1"/>
+          <rect x="503" y="200" width="20" height="14" rx="1"/>
+          <rect x="395" y="225" width="20" height="14" rx="1"/>
+          <rect x="422" y="225" width="20" height="14" rx="1"/>
+          <rect x="449" y="225" width="20" height="14" rx="1"/>
+          <rect x="476" y="225" width="20" height="14" rx="1"/>
+          <rect x="503" y="225" width="20" height="14" rx="1"/>
+          <rect x="395" y="250" width="20" height="14" rx="1"/>
+          <rect x="449" y="250" width="20" height="14" rx="1"/>
+          <rect x="503" y="250" width="20" height="14" rx="1"/>
+          <rect x="422" y="275" width="20" height="14" rx="1"/>
+          <rect x="476" y="275" width="20" height="14" rx="1"/>
+          <rect x="395" y="300" width="20" height="14" rx="1"/>
+          <rect x="449" y="300" width="20" height="14" rx="1"/>
+          <rect x="395" y="325" width="20" height="14" rx="1"/>
+          <rect x="422" y="325" width="20" height="14" rx="1"/>
+          <rect x="503" y="325" width="20" height="14" rx="1"/>
+        </g>
+
+        <!-- Main building -->
+        <rect x="60" y="280" width="280" height="420" fill="url(#bldg1)"/>
+
+        <!-- Building facade detail -->
+        <rect x="60" y="280" width="4" height="420" fill="rgba(245,196,0,0.2)"/>
+        <rect x="336" y="280" width="4" height="420" fill="rgba(245,196,0,0.2)"/>
+
+        <!-- Floors -->
+        <g stroke="rgba(245,196,0,0.08)" stroke-width="1" fill="none">
+          <line x1="60" y1="320" x2="340" y2="320"/>
+          <line x1="60" y1="360" x2="340" y2="360"/>
+          <line x1="60" y1="400" x2="340" y2="400"/>
+          <line x1="60" y1="440" x2="340" y2="440"/>
+          <line x1="60" y1="480" x2="340" y2="480"/>
+          <line x1="60" y1="520" x2="340" y2="520"/>
+          <line x1="60" y1="560" x2="340" y2="560"/>
+          <line x1="60" y1="600" x2="340" y2="600"/>
+          <line x1="60" y1="640" x2="340" y2="640"/>
+        </g>
+
+        <!-- Windows main building - lit up -->
+        <g fill="rgba(245,196,0,0.6)">
+          <rect x="80" y="295" width="28" height="18" rx="1"/>
+          <rect x="118" y="295" width="28" height="18" rx="1"/>
+          <rect x="194" y="295" width="28" height="18" rx="1"/>
+          <rect x="270" y="295" width="28" height="18" rx="1"/>
+        </g>
+        <g fill="rgba(245,196,0,0.35)">
+          <rect x="80" y="335" width="28" height="18" rx="1"/>
+          <rect x="156" y="335" width="28" height="18" rx="1"/>
+          <rect x="232" y="335" width="28" height="18" rx="1"/>
+          <rect x="80" y="375" width="28" height="18" rx="1"/>
+          <rect x="118" y="375" width="28" height="18" rx="1"/>
+          <rect x="270" y="375" width="28" height="18" rx="1"/>
+          <rect x="80" y="415" width="28" height="18" rx="1"/>
+          <rect x="194" y="415" width="28" height="18" rx="1"/>
+          <rect x="232" y="415" width="28" height="18" rx="1"/>
+          <rect x="270" y="415" width="28" height="18" rx="1"/>
+          <rect x="118" y="455" width="28" height="18" rx="1"/>
+          <rect x="156" y="455" width="28" height="18" rx="1"/>
+          <rect x="270" y="455" width="28" height="18" rx="1"/>
+          <rect x="80" y="495" width="28" height="18" rx="1"/>
+          <rect x="232" y="495" width="28" height="18" rx="1"/>
+          <rect x="156" y="535" width="28" height="18" rx="1"/>
+          <rect x="194" y="535" width="28" height="18" rx="1"/>
+          <rect x="80" y="575" width="28" height="18" rx="1"/>
+          <rect x="270" y="575" width="28" height="18" rx="1"/>
+        </g>
+
+        <!-- Scaffolding on right side -->
+        <g stroke="rgba(245,196,0,0.5)" stroke-width="2" fill="none">
+          <line x1="340" y1="150" x2="340" y2="700"/>
+          <line x1="380" y1="150" x2="380" y2="550"/>
+          <!-- Horizontal scaffolding -->
+          <line x1="340" y1="180" x2="380" y2="180"/>
+          <line x1="340" y1="220" x2="380" y2="220"/>
+          <line x1="340" y1="260" x2="380" y2="260"/>
+          <line x1="340" y1="300" x2="380" y2="300"/>
+          <line x1="340" y1="340" x2="380" y2="340"/>
+          <line x1="340" y1="380" x2="380" y2="380"/>
+          <line x1="340" y1="420" x2="380" y2="420"/>
+          <line x1="340" y1="460" x2="380" y2="460"/>
+          <line x1="340" y1="500" x2="380" y2="500"/>
+          <!-- Diagonals -->
+          <line x1="340" y1="180" x2="380" y2="220"/>
+          <line x1="380" y1="220" x2="340" y2="260"/>
+          <line x1="340" y1="260" x2="380" y2="300"/>
+          <line x1="380" y1="300" x2="340" y2="340"/>
+          <line x1="340" y1="340" x2="380" y2="380"/>
+          <line x1="380" y1="380" x2="340" y2="420"/>
+          <line x1="340" y1="420" x2="380" y2="460"/>
+          <line x1="380" y1="460" x2="340" y2="500"/>
+        </g>
+
+        <!-- Crane -->
+        <g fill="url(#crane)">
+          <!-- Crane mast -->
+          <rect x="152" y="60" width="8" height="225"/>
+          <!-- Crane jib (horizontal arm) -->
+          <rect x="40" y="58" width="280" height="6"/>
+          <!-- Counter jib -->
+          <rect x="40" y="58" width="60" height="6"/>
+          <!-- Hook cable -->
+          <line x1="280" y1="64" x2="280" y2="180" stroke="#f5c400" stroke-width="1.5"/>
+          <!-- Hook -->
+          <path d="M275 180 Q280 192 285 180" stroke="#f5c400" stroke-width="2" fill="none"/>
+          <!-- Counter weight -->
+          <rect x="30" y="55" width="30" height="20" fill="#e8a000"/>
+          <!-- Trolley -->
+          <rect x="270" y="54" width="16" height="10" fill="#e8a000"/>
+        </g>
+
+        <!-- Ground / foundation -->
+        <rect x="0" y="690" width="600" height="20" fill="#1a1a1a"/>
+        <rect x="0" y="698" width="600" height="2" fill="rgba(245,196,0,0.3)"/>
+
+        <!-- Foreground construction elements -->
+        <!-- Barrier -->
+        <g fill="rgba(245,196,0,0.8)">
+          <rect x="0" y="676" width="60" height="14"/>
+          <rect x="0" y="676" width="8" height="14" fill="#f5c400"/>
+          <rect x="15" y="676" width="8" height="14" fill="#1a1a1a"/>
+          <rect x="30" y="676" width="8" height="14" fill="#f5c400"/>
+          <rect x="45" y="676" width="8" height="14" fill="#1a1a1a"/>
+        </g>
+        <g fill="rgba(245,196,0,0.8)">
+          <rect x="490" y="676" width="110" height="14"/>
+          <rect x="490" y="676" width="8" height="14" fill="#f5c400"/>
+          <rect x="505" y="676" width="8" height="14" fill="#1a1a1a"/>
+          <rect x="520" y="676" width="8" height="14" fill="#f5c400"/>
+          <rect x="535" y="676" width="8" height="14" fill="#1a1a1a"/>
+          <rect x="550" y="676" width="8" height="14" fill="#f5c400"/>
+          <rect x="565" y="676" width="8" height="14" fill="#1a1a1a"/>
+        </g>
+
+        <!-- Glow effects -->
+        <circle cx="156" cy="60" r="40" fill="rgba(245,196,0,0.05)"/>
+        <circle cx="156" cy="60" r="20" fill="rgba(245,196,0,0.08)"/>
+        <!-- Crane light -->
+        <circle cx="156" cy="57" r="4" fill="#f5c400" opacity="0.9"/>
+      </svg>
+    </div>
+  </div>
+
+  <!-- Stats bar spanning full width -->
+  <div class="hero-stat-bar" style="grid-column: 1 / -1;">
+    <div class="hero-stat">
+      <div class="stat-number">30+</div>
+      <div class="stat-label">Years in Operation</div>
+    </div>
+    <div class="hero-stat">
+      <div class="stat-number">850</div>
+      <div class="stat-label">Projects Completed</div>
+    </div>
+    <div class="hero-stat">
+      <div class="stat-number">$2B+</div>
+      <div class="stat-label">Project Value Delivered</div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="section-header">
+    <div>
+      <div class="section-tag">What We Do</div>
+      <h2 class="section-title">Our Core<br>Services</h2>
+    </div>
+    <p class="section-desc">End-to-end construction services built on decades of hands-on experience across every sector.</p>
+  </div>
+
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-number">01</div>
+      <svg class="service-icon" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="4" y="20" width="32" height="16" stroke="currentColor" stroke-width="2"/>
+        <rect x="12" y="10" width="16" height="12" stroke="currentColor" stroke-width="2"/>
+        <rect x="18" y="4" width="4" height="8" stroke="currentColor" stroke-width="2"/>
+        <rect x="10" y="26" width="6" height="10" fill="currentColor" opacity="0.3"/>
+        <rect x="24" y="26" width="6" height="10" fill="currentColor" opacity="0.3"/>
+      </svg>
+      <div class="service-name">Commercial Building</div>
+      <p class="service-text">Office towers, retail centers, and mixed-use developments built to last generations.</p>
+    </div>
+
+    <div class="service-card">
+      <div class="service-number">02</div>
+      <svg class="service-icon" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M4 36 L20 8 L36 36" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+        <line x1="4" y1="36" x2="36" y2="36" stroke="currentColor" stroke-width="2"/>
+        <rect x="16" y="24" width="8" height="12" stroke="currentColor" stroke-width="2"/>
+        <rect x="10" y="20" width="6" height="6" fill="currentColor" opacity="0.3"/>
+        <rect x="24" y="20" width="6" height="6" fill="currentColor" opacity="0.3"/>
+      </svg>
+      <div class="service-name">Residential</div>
+      <p class="service-text">Custom homes and residential complexes crafted with precision and personal care.</p>
+    </div>
+
+    <div class="service-card">
+      <div class="service-number">03</div>
+      <svg class="service-icon" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="2" y="24" width="36" height="12" stroke="currentColor" stroke-width="2"/>
+        <rect x="6" y="14" width="28" height="12" stroke="currentColor" stroke-width="2"/>
+        <rect x="10" y="6" width="20" height="10" stroke="currentColor" stroke-width="2"/>
+        <line x1="2" y1="36" x2="38" y2="36" stroke="currentColor" stroke-width="2"/>
+        <circle cx="20" cy="11" r="2" fill="currentColor"/>
+      </svg>
+      <div class="service-name">Industrial</div>
+      <p class="service-text">Warehouses, manufacturing plants, and industrial facilities engineered for peak performance.</p>
+    </div>
+
+    <div class="service-card">
+      <div class="service-number">04</div>
+      <svg class="service-icon" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="20" cy="20" r="14" stroke="currentColor" stroke-width="2"/>
+        <circle cx="20" cy="20" r="6" stroke="currentColor" stroke-width="2"/>
+        <line x1="20" y1="6" x2="20" y2="14" stroke="currentColor" stroke-width="2"/>
+        <line x1="20" y1="26" x2="20" y2="34" stroke="currentColor" stroke-width="2"/>
+        <line x1="6" y1="20" x2="14" y2="20" stroke="currentColor" stroke-width="2"/>
+        <line x1="26" y1="20" x2="34" y2="20" stroke="currentColor" stroke-width="2"/>
+      </svg>
+      <div class="service-name">Renovation</div>
+      <p class="service-text">Breathing new life into existing structures while preserving their core integrity.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section class="projects" id="projects">
+  <div class="section-header">
+    <div>
+      <div class="section-tag">Portfolio</div>
+      <h2 class="section-title">Featured<br>Projects</h2>
+    </div>
+    <a href="#" class="btn-secondary">View All Work</a>
+  </div>
+
+  <div class="projects-grid">
+    <div class="project-item">
+      <div class="project-bg proj-1">
+        <svg width="100%" height="100%" viewBox="0 0 400 640" xmlns="http://www.w3.org/2000/svg">
+          <defs><linearGradient id="p1g" x1="0%" y1="100%" x2="100%" y2="0%"><stop offset="0%" style="stop-color:#0f1e2e"/><stop offset="100%" style="stop-color:#1e3a52"/></linearGradient></defs>
+          <rect width="400" height="640" fill="url(#p1g)"/>
+          <rect x="60" y="80" width="280" height="560" fill="rgba(30,58,82,0.8)"/>
+          <g fill="rgba(245,196,0,0.4)">
+            <rect x="80" y="100" width="36" height="24" rx="1"/>
+            <rect x="124" y="100" width="36" height="24" rx="1"/>
+            <rect x="168" y="100" width="36" height="24" rx="1"/>
+            <rect x="212" y="100" width="36" height="24" rx="1"/>
+            <rect x="256" y="100" width="36" height="24" rx="1"/>
+            <rect x="300" y="100" width="36" height="24" rx="1"/>
+            <rect x="80" y="136" width="36" height="24" rx="1"/>
+            <rect x="168" y="136" width="36" height="24" rx="1"/>
+            <rect x="256" y="136" width="36" height="24" rx="1"/>
+            <rect x="300" y="136" width="36" height="24" rx="1"/>
+            <rect x="124" y="172" width="36" height="24" rx="1"/>
+            <rect x="212" y="172" width="36" height="24" rx="1"/>
+            <rect x="80" y="208" width="36" height="24" rx="1"/>
+            <rect x="168" y="208" width="36" height="24" rx="1"/>
+            <rect x="300" y="208" width="36" height="24" rx="1"/>
+          </g>
+          <rect x="140" y="540" width="120" height="100" fill="rgba(20,40,60,0.9)"/>
+        </svg>
+      </div>
+      <div class="project-info">
+        <div class="project-cat">Commercial · 2024</div>
+        <div class="project-name">Harbor Tower Complex</div>
+      </div>
+      <div class="project-overlay">
+        <p style="font-size:14px;color:rgba(240,237,232,0.7);line-height:1.6;">32-story mixed-use tower with 280,000 sq ft of premium office and retail space.</p>
+      </div>
+    </div>
+
+    <div class="project-item">
+      <div class="project-bg proj-2">
+        <svg width="100%" height="100%" viewBox="0 0 300 320" xmlns="http://www.w3.org/2000/svg">
+          <defs><linearGradient id="p2g" x1="0%" y1="100%" x2="100%" y2="0%"><stop offset="0%" style="stop-color:#2a1515"/><stop offset="100%" style="stop-color:#3a2020"/></linearGradient></defs>
+          <rect width="300" height="320" fill="url(#p2g)"/>
+          <path d="M20 300 L20 100 L150 20 L280 100 L280 300" fill="rgba(50,25,25,0.8)"/>
+          <g fill="rgba(245,196,0,0.35)">
+            <rect x="50" y="200" width="20" height="16" rx="1"/><rect x="80" y="200" width="20" height="16" rx="1"/>
+            <rect x="110" y="200" width="20" height="16" rx="1"/><rect x="170" y="200" width="20" height="16" rx="1"/>
+            <rect x="200" y="200" width="20" height="16" rx="1"/><rect x="230" y="200" width="20" height="16" rx="1"/>
+            <rect x="50" y="240" width="20" height="16" rx="1"/><rect x="110" y="240" width="20" height="16" rx="1"/>
+            <rect x="200" y="240" width="20" height="16" rx="1"/><rect x="230" y="240" width="20" height="16" rx="1"/>
+          </g>
+          <rect x="120" y="260" width="60" height="40" fill="rgba(40,20,20,0.9)"/>
+        </svg>
+      </div>
+      <div class="project-info">
+        <div class="project-cat">Residential · 2023</div>
+        <div class="project-name">Meridian Estates</div>
+      </div>
+      <div class="project-overlay">
+        <p style="font-size:14px;color:rgba(240,237,232,0.7);line-height:1.6;">48 luxury residences across 12 acres.</p>
+      </div>
+    </div>
+
+    <div class="project-item">
+      <div class="project-bg proj-3">
+        <svg width="100%" height="100%" viewBox="0 0 300 320" xmlns="http://www.w3.org/2000/svg">
+          <defs><linearGradient id="p3g" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#152a15"/><stop offset="100%" style="stop-color:#1e3a20"/></linearGradient></defs>
+          <rect width="300" height="320" fill="url(#p3g)"/>
+          <rect x="20" y="100" width="260" height="220" fill="rgba(20,40,20,0.8)"/>
+          <rect x="20" y="80" width="260" height="24" fill="rgba(245,196,0,0.2)"/>
+          <g fill="rgba(245,196,0,0.3)">
+            <rect x="40" y="120" width="50" height="40" rx="1"/><rect x="110" y="120" width="50" height="40" rx="1"/>
+            <rect x="180" y="120" width="50" height="40" rx="1"/><rect x="40" y="175" width="50" height="40" rx="1"/>
+            <rect x="180" y="175" width="50" height="40" rx="1"/>
+          </g>
+        </svg>
+      </div>
+      <div class="project-info">
+        <div class="project-cat">Industrial · 2023</div>
+        <div class="project-name">Nexus Logistics Hub</div>
+      </div>
+      <div class="project-overlay">
+        <p style="font-size:14px;color:rgba(240,237,232,0.7);line-height:1.6;">500,000 sq ft distribution center.</p>
+      </div>
+    </div>
+
+    <div class="project-item">
+      <div class="project-bg proj-4">
+        <svg width="100%" height="100%" viewBox="0 0 300 280" xmlns="http://www.w3.org/2000/svg">
+          <defs><linearGradient id="p4g" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#2a2a15"/><stop offset="100%" style="stop-color:#3a3a20"/></linearGradient></defs>
+          <rect width="300" height="280" fill="url(#p4g)"/>
+          <rect x="30" y="60" width="100" height="220" fill="rgba(40,40,20,0.8)"/>
+          <rect x="150" y="100" width="120" height="180" fill="rgba(40,40,20,0.7)"/>
+          <g fill="rgba(245,196,0,0.35)">
+            <rect x="45" y="80" width="24" height="16" rx="1"/><rect x="78" y="80" width="24" height="16" rx="1"/>
+            <rect x="45" y="110" width="24" height="16" rx="1"/><rect x="78" y="110" width="24" height="16" rx="1"/>
+            <rect x="165" y="120" width="24" height="16" rx="1"/><rect x="198" y="120" width="24" height="16" rx="1"/>
+            <rect x="165" y="150" width="24" height="16" rx="1"/><rect x="198" y="150" width="24" height="16" rx="1"/>
+            <rect x="165" y="180" width="24" height="16" rx="1"/><rect x="45" y="140" width="24" height="16" rx="1"/>
+            <rect x="78" y="140" width="24" height="16" rx="1"/>
+          </g>
+        </svg>
+      </div>
+      <div class="project-info">
+        <div class="project-cat">Renovation · 2024</div>
+        <div class="project-name">Grand Hall Restoration</div>
+      </div>
+      <div class="project-overlay">
+        <p style="font-size:14px;color:rgba(240,237,232,0.7);line-height:1.6;">Historic building fully restored to modern standards.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="why-us" id="about">
+  <div class="why-features">
+    <div>
+      <div class="section-tag">Why Ironclad</div>
+      <h2 class="section-title" style="margin-bottom:48px;">Built On<br>Reputation</h2>
+    </div>
+
+    <div class="feature-item">
+      <div class="feature-num">01</div>
+      <div>
+        <div class="feature-title">On-Time, Every Time</div>
+        <p class="feature-text">Our project management system ensures 97% on-time delivery. We've never missed a client deadline on a major project in 30 years.</p>
+      </div>
+    </div>
+    <div class="feature-item">
+      <div class="feature-num">02</div>
+      <div>
+        <div class="feature-title">Safety First Culture</div>
+        <p class="feature-text">Zero recordable incidents in 2024. Our safety protocols exceed OSHA standards at every job site, protecting your people and ours.</p>
+      </div>
+    </div>
+    <div class="feature-item">
+      <div class="feature-num">03</div>
+      <div>
+        <div class="feature-title">Transparent Pricing</div>
+        <p class="feature-text">No hidden fees, no surprise overruns. We provide detailed quotes and real-time cost tracking throughout your project.</p>
+      </div>
+    </div>
+    <div class="feature-item">
+      <div class="feature-num">04</div>
+      <div>
+        <div class="feature-title">Sustainable Practices</div>
+        <p class="feature-text">LEED-certified team members and eco-conscious building methods that meet tomorrow's standards today.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="why-visual">
+    <div class="why-image-container">
+      <svg width="100%" height="100%" viewBox="0 0 400 500" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="whyg" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" style="stop-color:#1a2030"/>
+            <stop offset="100%" style="stop-color:#0d1018"/>
+          </linearGradient>
+        </defs>
+        <rect width="400" height="500" fill="url(#whyg)"/>
+        <!-- Worker silhouette / blueprint style illustration -->
+        <g stroke="rgba(245,196,0,0.4)" stroke-width="1.5" fill="none">
+          <!-- Blueprint grid -->
+          <g stroke="rgba(245,196,0,0.08)" stroke-width="0.5">
+            <line x1="0" y1="50" x2="400" y2="50"/>
+            <line x1="0" y1="100" x2="400" y2="100"/>
+            <line x1="0" y1="150" x2="400" y2="150"/>
+            <line x1="0" y1="200" x2="400" y2="200"/>
+            <line x1="0" y1="250" x2="400" y2="250"/>
+            <line x1="0" y1="300" x2="400" y2="300"/>
+            <line x1="0" y1="350" x2="400" y2="350"/>
+            <line x1="0" y1="400" x2="400" y2="400"/>
+            <line x1="0" y1="450" x2="400" y2="450"/>
+            <line x1="50" y1="0" x2="50" y2="500"/>
+            <line x1="100" y1="0" x2="100" y2="500"/>
+            <line x1="150" y1="0" x2="150" y2="500"/>
+            <line x1="200" y1="0" x2="200" y2="500"/>
+            <line x1="250" y1="0" x2="250" y2="500"/>
+            <line x1="300" y1="0" x2="300" y2="500"/>
+            <line x1="350" y1="0" x2="350" y2="500"/>
+          </g>
+          <!-- Floor plan sketch -->
+          <rect x="60" y="80" width="280" height="340" stroke="rgba(245,196,0,0.6)" stroke-width="2"/>
+          <line x1="60" y1="200" x2="200" y2="200"/>
+          <line x1="200" y1="80" x2="200" y2="420"/>
+          <line x1="200" y1="310" x2="340" y2="310"/>
+          <!-- Dimension arrows -->
+          <line x1="60" y1="50" x2="340" y2="50"/>
+          <line x1="60" y1="45" x2="60" y2="55"/>
+          <line x1="340" y1="45" x2="340" y2="55"/>
+          <line x1="20" y1="80" x2="20" y2="420"/>
+          <line x1="15" y1="80" x2="25" y2="80"/>
+          <line x1="15" y1="420" x2="25" y2="420"/>
+          <!-- Compass rose -->
+          <circle cx="340" cy="440" r="25" stroke="rgba(245,196,0,0.4)" stroke-width="1"/>
+          <line x1="340" y1="415" x2="340" y2="440" stroke="rgba(245,196,0,0.8)" stroke-width="2"/>
+          <line x1="340" y1="440" x2="340" y2="465" stroke="rgba(245,196,0,0.3)" stroke-width="2"/>
+          <line x1="315" y1="440" x2="365" y2="440" stroke="rgba(245,196,0,0.3)" stroke-width="1"/>
+        </g>
+        <!-- Dimension text -->
+        <text x="200" y="46" font-family="Barlow Condensed, sans-serif" font-size="10" fill="rgba(245,196,0,0.6)" text-anchor="middle" letter-spacing="2">48.5 M</text>
+        <text x="340" y="440" font-family="Barlow Condensed, sans-serif" font-size="12" fill="rgba(245,196,0,0.8)" text-anchor="middle" font-weight="700">N</text>
+        <!-- Scale bar -->
+        <g stroke="rgba(245,196,0,0.5)" stroke-width="1.5">
+          <line x1="60" y1="460" x2="160" y2="460"/>
+          <line x1="60" y1="455" x2="60" y2="465"/>
+          <line x1="110" y1="455" x2="110" y2="465"/>
+          <line x1="160" y1="455" x2="160" y2="465"/>
+        </g>
+        <text x="85" y="474" font-family="Barlow Condensed, sans-serif" font-size="9" fill="rgba(245,196,0,0.5)" text-anchor="middle">0    10M   20M</text>
+      </svg>
+    </div>
+    <div class="why-badge">
+      <div class="why-badge-num">A+</div>
+      <div class="why-badge-text">BBB<br>Rated</div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process" id="process">
+  <div class="section-header">
+    <div>
+      <div class="section-tag">How We Work</div>
+      <h2 class="section-title">Our Proven<br>Process</h2>
+    </div>
+    <p class="section-desc" style="max-width:360px;">A clear, structured approach that keeps your project on track from concept to completion.</p>
+  </div>
+
+  <div class="process-steps">
+    <div class="process-step">
+      <div class="step-dot"><div class="step-num">1</div></div>
+      <div class="step-title">Consultation</div>
+      <p class="step-text">We meet to understand your vision, budget, and timeline in full detail.</p>
+    </div>
+    <div class="process-step">
+      <div class="step-dot"><div class="step-num">2</div></div>
+      <div class="step-title">Planning</div>
+      <p class="step-text">Architects and engineers develop a complete project blueprint and cost estimate.</p>
+    </div>
+    <div class="process-step">
+      <div class="step-dot"><div class="step-num">3</div></div>
+      <div class="step-title">Permitting</div>
+      <p class="step-text">We handle all permits, approvals, and regulatory compliance on your behalf.</p>
+    </div>
+    <div class="process-step">
+      <div class="step-dot"><div class="step-num">4</div></div>
+      <div class="step-title">Construction</div>
+      <p class="step-text">Our crews execute with precision, daily reporting and milestone updates.</p>
+    </div>
+    <div class="process-step">
+      <div class="step-dot"><div class="step-num">5</div></div>
+      <div class="step-title">Handover</div>
+      <p class="step-text">Full inspection, punch-list completion, and your keys — on the promised date.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIAL -->
+<div class="testimonial">
+  <div class="testimonial-label">Client<br>Stories</div>
+  <div class="testimonial-content">
+    <blockquote>"Ironclad delivered our 18-story headquarters two weeks early and 4% under budget. The quality of work and communication throughout was unlike any contractor we've worked with in 20 years."</blockquote>
+    <div class="testimonial-author">
+      <div class="author-avatar">MR</div>
+      <div>
+        <div class="author-name">Marcus Reynolds</div>
+        <div class="author-role">CEO, Vertex Capital Group</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CTA / CONTACT -->
+<section class="cta-section" id="contact">
+  <div>
+    <div class="section-tag">Let's Build</div>
+    <h2 class="cta-title">Start Your<br><em>Project</em><br>Today</h2>
+    <p style="margin-top:24px;font-size:15px;line-height:1.7;color:var(--gray);max-width:320px;">Every great structure starts with a conversation. Tell us what you're building — we'll tell you how to get there.</p>
+    <div style="margin-top:40px;display:flex;flex-direction:column;gap:12px;">
+      <div style="display:flex;align-items:center;gap:12px;color:var(--light);font-size:14px;">
+        <span style="color:var(--yellow);font-size:18px;">✆</span> +1 (800) 555-IRON
+      </div>
+      <div style="display:flex;align-items:center;gap:12px;color:var(--light);font-size:14px;">
+        <span style="color:var(--yellow);font-size:18px;">✉</span> projects@ironclad.build
+      </div>
+      <div style="display:flex;align-items:center;gap:12px;color:var(--light);font-size:14px;">
+        <span style="color:var(--yellow);font-size:18px;">⊙</span> 1400 Steel Ave, Chicago, IL 60601
+      </div>
+    </div>
+  </div>
+
+  <div class="contact-form">
+    <div class="form-row">
+      <input type="text" class="form-input" placeholder="First Name">
+      <input type="text" class="form-input" placeholder="Last Name">
+    </div>
+    <input type="email" class="form-input" placeholder="Email Address">
+    <input type="tel" class="form-input" placeholder="Phone Number">
+    <select class="form-input">
+      <option value="" disabled selected>Project Type</option>
+      <option>Commercial Building</option>
+      <option>Residential</option>
+      <option>Industrial</option>
+      <option>Renovation</option>
+      <option>Other</option>
+    </select>
+    <textarea class="form-input" placeholder="Tell us about your project..."></textarea>
+    <button class="form-submit">Request Free Consultation →</button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div>
+      <div class="footer-logo">IRON<span>CLAD</span></div>
+      <p class="footer-about">Building the structures that shape communities since 1994. Licensed, bonded, and committed to excellence on every project.</p>
+    </div>
+    <div>
+      <div class="footer-heading">Services</div>
+      <ul class="footer-links">
+        <li><a href="#">Commercial</a></li>
+        <li><a href="#">Residential</a></li>
+        <li><a href="#">Industrial</a></li>
+        <li><a href="#">Renovation</a></li>
+        <li><a href="#">Consulting</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-heading">Company</div>
+      <ul class="footer-links">
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Our Team</a></li>
+        <li><a href="#">Careers</a></li>
+        <li><a href="#">News</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-heading">Certifications</div>
+      <ul class="footer-links">
+        <li><a href="#">AGC Member</a></li>
+        <li><a href="#">OSHA Certified</a></li>
+        <li><a href="#">LEED Accredited</a></li>
+        <li><a href="#">BBB A+ Rating</a></li>
+        <li><a href="#">ISO 9001:2015</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Ironclad Construction Co. All rights reserved.</span>
+    <span>Privacy Policy · Terms of Service · Sitemap</span>
+  </div>
+</footer>
+
+<script>
+  // Smooth scroll for nav links
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+      e.preventDefault();
+      const target = document.querySelector(this.getAttribute('href'));
+      if (target) target.scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+
+  // Nav shadow on scroll
+  window.addEventListener('scroll', () => {
+    const nav = document.querySelector('nav');
+    nav.style.boxShadow = window.scrollY > 50 ? '0 4px 40px rgba(0,0,0,0.6)' : 'none';
+  });
+
+  // Intersection observer for fade-in
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.service-card, .process-step, .feature-item').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(20px)';
+    el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
